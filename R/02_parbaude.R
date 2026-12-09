@@ -19,21 +19,19 @@ parbaudit_datus <- function(d) {
   pl <- d$parauglaukumi; ko <- d$koki; bo <- d$bojajumi; ce <- d$celmi
 
   # --- Parauglaukumi ---------------------------------------------------------
-  obligats("parauglaukumi", pl, c("pl_id", "cirsmas_id", "koridors", "datums", "meritajs",
-                                  "E0", "N0", "gnss_prec", "koridora_platums"))
+  obligats("parauglaukumi", pl, c("cirsmas_id", "pl_id", "pl_nr", "koridors", "datums", "meritajs",
+                                  "X_koord", "Y_koord", "gnss_prec", "koridora_platums"))
   pievienot("parauglaukumi", pl, !duplicated(pl$pl_id), "pl_id", "pl_id atkārtojas")
-  pievienot("parauglaukumi", pl,
-            is.na(pl$pl_id) | grepl("^C[0-9]{3}-K[0-9]+-P[0-9]+$", pl$pl_id),
-            "pl_id", "pl_id formāts nav C001-K1-P1", "brīdinājums")
   pievienot("parauglaukumi", pl, !is.na(as.Date(pl$datums, optional = TRUE)),
             "datums", "datums nav formātā GGGG-MM-DD")
   pievienot("parauglaukumi", pl, diapazons(pl$koridora_platums, ROBEZAS$koridora_platums),
             "koridora_platums", "ārpus 2-8 m")
   pievienot("parauglaukumi", pl, diapazons(pl$gnss_prec, ROBEZAS$gnss_prec),
             "gnss_prec", "GNSS precizitāte sliktāka par 5 m", "brīdinājums")
-  pievienot("parauglaukumi", pl, diapazons(pl$E0, ROBEZAS$E0), "E0", "E0 nav LKS-92 robežās")
-  pievienot("parauglaukumi", pl, diapazons(pl$N0, ROBEZAS$N0) | diapazons(pl$N0 - 6e6, ROBEZAS$N0),
-            "N0", "N0 nav LKS-92 robežās")
+  pievienot("parauglaukumi", pl, diapazons(pl$X_koord, ROBEZAS$X_koord), "X_koord",
+            "X_koord nav LKS-92 robežās (290000-780000)")
+  pievienot("parauglaukumi", pl, diapazons(pl$Y_koord, ROBEZAS$Y_koord) | diapazons(pl$Y_koord - 6e6, ROBEZAS$Y_koord),
+            "Y_koord", "Y_koord nav LKS-92 robežās")
 
   # --- Koki ------------------------------------------------------------------
   obligats("koki", ko, c("pl_id", "koka_nr", "suga", "D_cm", "stacija", "lenkis", "attalums_m",

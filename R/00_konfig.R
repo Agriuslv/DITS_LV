@@ -37,8 +37,8 @@ ROBEZAS <- list(
   augstums_m        = c(0, 30),
   att_no_stumbra    = c(0, 1),
   bruce_cm          = c(0.1, 500),
-  E0                = c(300000, 770000),   # LKS-92 TM
-  N0                = c(160000, 450000)    # LKS-92 TM (bez 6 000 000)
+  X_koord           = c(290000, 780000),   # LKS-92 TM, austrumi
+  Y_koord           = c(160000, 450000)    # LKS-92 TM, ziemeļi (bez 6 000 000)
 )
 
 # Sirén u.c. (2015), 3. vienādojums

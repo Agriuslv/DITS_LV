@@ -3,7 +3,7 @@
 skaitlis <- function(v) {
   # pārvērš "12,5" vai 12.5 par skaitli; tukšs -> NA
   if (is.numeric(v)) return(v)
-  v <- trimws(as.character(v))
+  v <- gsub("[[:space:]\u00a0]", "", as.character(v))   # tūkstošu atdalītāji
   v[v %in% c("", "NA")] <- NA
   suppressWarnings(as.numeric(gsub(",", ".", v, fixed = TRUE)))
 }
@@ -33,7 +33,7 @@ nolasit_datus <- function(avots = DATU_AVOTS) {
   d <- lapply(d, function(t) { t$rinda <- seq_len(nrow(t)) + 1; t })  # rinda tabulā (ar galveni)
 
   num <- list(
-    parauglaukumi = c("pl_nr", "E0", "N0", "gnss_prec", "koridora_platums"),
+    parauglaukumi = c("pl_nr", "X_koord", "Y_koord", "gnss_prec", "koridora_platums"),
     koki          = c("koka_nr", "D_cm", "stacija", "lenkis", "attalums_m", "vainaga_zudums"),
     bojajumi      = c("koka_nr", "bojajuma_nr", "augstums_no", "augstums_lidz", "att_no_stumbra",
                       "platums_cm", "garums_cm"),

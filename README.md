@@ -7,7 +7,7 @@ R kods paliekošo koku bojājumu lauka datu pārbaudei un analīzei. Bojājumu d
 ## Datu plūsma
 
 1. Lauka darbinieki aizpilda Google Sheets tabulu [KKC_bojaumi](https://docs.google.com/spreadsheets/d/1B4uYZ2wxVbigK8QS9iSwerZbBMvp_GEEu4z59-MvShM/edit). Tajā ir lapas `Parauglaukumi`, `Koki`, `Bojajumi`, `Celmi`, `Saraksti`, `Parbaude` un `Instrukcija`.
-2. Jau ievadot datus, tabula tos pārbauda: nolaižamie saraksti, skaitļu robežas, kolonna `Pārbaude` katrā rindā un kopsavilkums lapā `Parbaude`.
+2. Tabulai ir Latvijas reģionālie iestatījumi: decimāldaļu raksta ar komatu (12,5), datumu ievada DD.MM.GGGG. Jau ievadot datus, tabula tos pārbauda: nolaižamie saraksti, skaitļu robežas, kolonna `Pārbaude` katrā rindā un kopsavilkums lapā `Parbaude`.
 3. R nolasa datus tieši no Google Sheets saites, vēlreiz tos pārbauda un izveido analīzes matricu (viena rinda ir viens atstātais koks). Tad tiek novērtēts Sirén u.c. (2015) modelis un izveidots mūsu modelis.
 
 ## Struktūra
@@ -80,10 +80,10 @@ logit(p) = −0.685 − 0.195·ATT − 0.040·D + 0.117·G25
 Gan Google Sheets tabula, gan `R/02_parbaude.R` pārbauda:
 
 - vai aizpildīti obligātie lauki;
-- vai `pl_id` ir unikāls un sakrīt ar cirsmas, koridora un parauglaukuma numuru;
+- vai `pl_id` ir unikāls visos datos (piemēram, 91-23-1);
 - vai koka, bojājuma un celma numuri parauglaukumā neatkārtojas;
 - sugu kodus un sarakstu vērtības (vieta, dziļums, cēlonis, jā/nē, vainaga klase);
-- skaitļu robežas: D, leņķis 0–359°, attālums, augstumi, brūces izmērs, LKS-92 koordinātas;
+- skaitļu robežas: D, leņķis 0–359°, attālums, augstumi, brūces izmērs, LKS-92 koordinātas (X_koord 290000–780000, Y_koord 160000–450000);
 - vai koks pēc leņķa un attāluma atrodas parauglaukumā 10 × 20 m un celms 25 m joslā;
 - vai bojājums ir piesaistīts kokam no lapas `Koki`, vai stumbra bojājumam norādīts augstums no–līdz un sakņu bojājumam attālums no stumbra;
 - vai parauglaukumā ir koki un celmi.
