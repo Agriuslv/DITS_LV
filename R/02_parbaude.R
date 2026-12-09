@@ -35,7 +35,7 @@ parbaudit_datus <- function(d) {
 
   # --- Koki ------------------------------------------------------------------
   obligats("koki", ko, c("pl_id", "koka_nr", "suga", "D_cm", "stacija", "lenkis", "attalums_m",
-                         "vainaga_zudums", "galotne", "nolusis", "sasverums"))
+                         "vainaga_zudums", "galotne", "nolauzts", "sasverums"))
   pievienot("koki", ko, ko$pl_id %in% pl$pl_id, "pl_id", "parauglaukums nav lapā Parauglaukumi")
   pievienot("koki", ko, !duplicated(paste(ko$pl_id, ko$koka_nr)), "koka_nr", "koka Nr. atkārtojas parauglaukumā")
   pievienot("koki", ko, ko$suga %in% SUGAS, "suga", "nezināms sugas kods")
@@ -45,7 +45,7 @@ parbaudit_datus <- function(d) {
   pievienot("koki", ko, diapazons(ko$attalums_m, ROBEZAS$attalums_koki), "attalums_m",
             "attālums lielāks par parauglaukuma diagonāli (14,1 m)")
   pievienot("koki", ko, ko$vainaga_zudums %in% VAINAGA_KL, "vainaga_zudums", "klasei jābūt 0-4")
-  for (l in c("galotne", "nolusis", "sasverums"))
+  for (l in c("galotne", "nolauzts", "sasverums"))
     pievienot("koki", ko, ko[[l]] %in% JA_NE, l, "jābūt jā vai nē")
 
   # koks parauglaukumā pēc koordinātām

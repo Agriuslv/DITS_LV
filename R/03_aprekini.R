@@ -48,10 +48,10 @@ aprekinat_matricu <- function(d) {
   ko$BOJ_saknes   <- as.integer(key %in% bkey[bo$vieta %in% "saknes"])
   ko$BOJ_koksne   <- as.integer(key %in% bkey[bo$dzilums %in% "koksne"])
   ko$BOJ_vainags  <- as.integer(ko$vainaga_zudums >= 2 | ko$galotne %in% "jā")  # > 10% vai galotne
-  ko$BOJ_nolusis  <- as.integer(ko$nolusis %in% "jā")
+  ko$BOJ_nolauzts  <- as.integer(ko$nolauzts %in% "jā")
   ko$BOJ_sasvers  <- as.integer(ko$sasverums %in% "jā")
   ko$BOJ <- as.integer((ko$BOJ_stumbrs + ko$BOJ_saknes + ko$BOJ_vainags +
-                        ko$BOJ_nolusis + ko$BOJ_sasvers) > 0)
+                        ko$BOJ_nolauzts + ko$BOJ_sasvers) > 0)
 
   # Attālumi līdz koridoram
   ko <- merge(ko, pl[, c("pl_id", "cirsmas_id", "koridors", "koridora_platums", "datums")], by = "pl_id")
@@ -67,7 +67,7 @@ aprekinat_matricu <- function(d) {
   ko$cirsma_kor <- paste(ko$cirsmas_id, ko$koridors, sep = "-")
   kol <- c("koka_id", "cirsmas_id", "koridors", "cirsma_kor", "pl_id", "koka_nr", "suga", "skuju",
            "D_cm", "x", "y", "puse", "d_ass", "d_mala", "ATT", "G25", "N25",
-           "BOJ", "BOJ_stumbrs", "BOJ_saknes", "BOJ_vainags", "BOJ_nolusis", "BOJ_sasvers",
+           "BOJ", "BOJ_stumbrs", "BOJ_saknes", "BOJ_vainags", "BOJ_nolauzts", "BOJ_sasvers",
            "BOJ_koksne", "n_bojajumi", "boj_laukums", "p_siren")
   m <- ko[order(ko$pl_id, ko$koka_nr), kol]
   num <- sapply(m, is.numeric)

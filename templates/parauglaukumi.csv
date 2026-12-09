@@ -1,1 +1,1 @@
-cirsmas_id;pl_id;pl_nr;koridors;datums;meritajs;X_koord;Y_koord;gnss_prec;koridora_platums;piezimes
+cirsmas_id;koridors;pl_nr;pl_id;datums;meritajs;X_koord;Y_koord;gnss_prec;koridora_platums;piezimes

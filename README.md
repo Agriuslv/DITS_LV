@@ -65,7 +65,7 @@ Celmus uzmēra 25 m joslā ap parauglaukumu. Tāpēc katram kokam ir pieejams iz
 | `G25` | izcirstais šķērslaukums 25 m rādiusā ap koku, m²/ha |
 | `N25` | izcirsto koku skaits 25 m rādiusā, gab./ha |
 | `d_ass`, `d_mala` | attālums līdz koridora asij un malai, m |
-| `BOJ` | 1, ja koks ir bojāts: brūce ≥ 1 cm² uz stumbra vai saknēm, vainaga zudums > 10% (klase ≥ 2) vai nolauzta galotne, nolūzis stumbrs, sasvērums ≥ 10° |
+| `BOJ` | 1, ja koks ir bojāts: brūce ≥ 1 cm² uz stumbra vai saknēm, vainaga zudums > 10% (klase ≥ 2) vai nolauzta galotne, nolauzts stumbrs, sasvērums ≥ 10° |
 | `BOJ_stumbrs`, `BOJ_saknes`, `BOJ_vainags`, ... | atsevišķi bojājumu veidi |
 | `p_siren` | Sirén u.c. (2015) modeļa prognoze |
 
@@ -80,7 +80,7 @@ logit(p) = −0.685 − 0.195·ATT − 0.040·D + 0.117·G25
 Gan Google Sheets tabula, gan `R/02_parbaude.R` pārbauda:
 
 - vai aizpildīti obligātie lauki;
-- vai `pl_id` ir unikāls visos datos. Google Sheets tabulā `pl_id` un `pl_nr` veidojas automātiski no `cirsmas_id` (91-23-1, 91-23-2), un lapās Koki, Bojajumi un Celmi `pl_nr` tiek atlasīts pēc `pl_id`;
+- vai `pl_id` ir unikāls visos datos. Google Sheets tabulā laukā ievada `cirsmas_id` un `koridors`, bet `pl_nr` un `pl_id` veidojas automātiski (`pl_id` = cirsmas_id-koridors-pl_nr, piemēram 91-23-1-1), un lapās Koki, Bojajumi un Celmi `pl_nr` tiek atlasīts pēc `pl_id`;
 - vai koka, bojājuma un celma numuri parauglaukumā neatkārtojas;
 - sugu kodus un sarakstu vērtības (vieta, dziļums, cēlonis, jā/nē, vainaga klase);
 - skaitļu robežas: D, leņķis 0–359°, attālums, augstumi, brūces izmērs, LKS-92 koordinātas (X_koord 290000–780000, Y_koord 160000–450000);
