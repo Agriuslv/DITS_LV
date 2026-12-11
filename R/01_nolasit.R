@@ -30,10 +30,18 @@ nolasit_datus <- function(avots = DATU_AVOTS) {
   }
   d <- lapply(LAPAS, lasi)
   names(d) <- names(LAPAS)
-  d <- lapply(d, function(t) { t$rinda <- seq_len(nrow(t)) + 1; t })  # rinda tabulā (ar galveni)
+  d <- lapply(d, function(t) {
+    t$rinda <- seq_len(nrow(t)) + 1                      # rinda tabulā (ar galveni)
+    # "lenkis(azimuts)", "lenkis (azimuts)" u.c. -> "lenkis"
+    names(t)[grepl("^lenkis", names(t))] <- "lenkis"
+    t
+  })
+  # koridora_azimuts lapās Koki un Celmi ir tikai aprēķina kolonna; ņem no Parauglaukumi
+  for (t in c("koki", "celmi")) d[[t]]$koridora_azimuts <- NULL
 
   num <- list(
-    parauglaukumi = c("pl_nr", "X_koord", "Y_koord", "gnss_prec", "koridora_platums"),
+    parauglaukumi = c("pl_nr", "X_koord", "Y_koord", "gnss_prec", "koridora_platums",
+                      "koridora_azimuts"),
     koki          = c("koka_nr", "D_cm", "stacija", "lenkis", "attalums_m", "vainaga_zudums"),
     bojajumi      = c("koka_nr", "bojajuma_nr", "augstums_no", "augstums_lidz", "att_no_stumbra",
                       "platums_cm", "garums_cm"),
@@ -45,6 +53,17 @@ nolasit_datus <- function(avots = DATU_AVOTS) {
     }
     # tukšās rindas (tikai formulu kolonnas Google Sheets) neņem vērā
     d[[t]] <- d[[t]][!is.na(d[[t]]$pl_id), , drop = FALSE]
+  }
+
+  # Leņķi laukā mēra kā kompasa azimutu. Leņķis no koridora ass = azimuts - koridora_azimuts.
+  # Ja kolonnas koridora_azimuts nav vispār (vecie dati, piemēra dati), leņķi jau ir no ass.
+  if (!"koridora_azimuts" %in% names(d$parauglaukumi)) {
+    message("Lapā Parauglaukumi nav kolonnas koridora_azimuts: leņķus uzskata par leņķiem no ass.")
+    d$parauglaukumi$koridora_azimuts <- 0
+  }
+  for (t in c("koki", "celmi")) {
+    d[[t]]$koridora_azimuts <- d$parauglaukumi$koridora_azimuts[
+      match(d[[t]]$pl_id, d$parauglaukumi$pl_id)]
   }
   d
 }

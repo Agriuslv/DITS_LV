@@ -20,7 +20,10 @@ parbaudit_datus <- function(d) {
 
   # --- Parauglaukumi ---------------------------------------------------------
   obligats("parauglaukumi", pl, c("cirsmas_id", "pl_id", "pl_nr", "koridors", "datums", "meritajs",
-                                  "X_koord", "Y_koord", "gnss_prec", "koridora_platums"))
+                                  "X_koord", "Y_koord", "gnss_prec", "koridora_platums",
+                                  "koridora_azimuts"))
+  pievienot("parauglaukumi", pl, diapazons(pl$koridora_azimuts, ROBEZAS$lenkis),
+            "koridora_azimuts", "azimutam jābūt 0-360")
   pievienot("parauglaukumi", pl, !duplicated(pl$pl_id), "pl_id", "pl_id atkārtojas")
   pievienot("parauglaukumi", pl, !is.na(as.Date(pl$datums, optional = TRUE)),
             "datums", "datums nav formātā GGGG-MM-DD")
@@ -41,7 +44,7 @@ parbaudit_datus <- function(d) {
   pievienot("koki", ko, ko$suga %in% SUGAS, "suga", "nezināms sugas kods")
   pievienot("koki", ko, diapazons(ko$D_cm, ROBEZAS$D_cm), "D_cm", "D ārpus 2-100 cm")
   pievienot("koki", ko, ko$stacija %in% c(1, 2), "stacija", "stacijai jābūt 1 vai 2")
-  pievienot("koki", ko, diapazons(ko$lenkis, ROBEZAS$lenkis, FALSE), "lenkis", "leņķim jābūt 0-359")
+  pievienot("koki", ko, diapazons(ko$lenkis, ROBEZAS$lenkis, FALSE), "lenkis", "azimutam jābūt 0-359")
   pievienot("koki", ko, diapazons(ko$attalums_m, ROBEZAS$attalums_koki), "attalums_m",
             "attālums lielāks par parauglaukuma diagonāli (14,1 m)")
   pievienot("koki", ko, ko$vainaga_zudums %in% VAINAGA_KL, "vainaga_zudums", "klasei jābūt 0-4")
@@ -88,7 +91,7 @@ parbaudit_datus <- function(d) {
   pievienot("celmi", ce, diapazons(ce$celma_augstums_cm, ROBEZAS$celma_augstums_cm),
             "celma_augstums_cm", "ārpus 0-150 cm")
   pievienot("celmi", ce, ce$stacija %in% c(1, 2), "stacija", "stacijai jābūt 1 vai 2")
-  pievienot("celmi", ce, diapazons(ce$lenkis, ROBEZAS$lenkis, FALSE), "lenkis", "leņķim jābūt 0-359")
+  pievienot("celmi", ce, diapazons(ce$lenkis, ROBEZAS$lenkis, FALSE), "lenkis", "azimutam jābūt 0-359")
   pievienot("celmi", ce, diapazons(ce$attalums_m, ROBEZAS$attalums_celmi), "attalums_m", "ārpus 0-50 m")
   cxy <- polars_uz_xy(ce)
   josla <- !is.na(cxy$x) & cxy$x >= -CELMU_JOSLA & cxy$x <= PL_GARUMS + CELMU_JOSLA &

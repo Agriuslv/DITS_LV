@@ -1,11 +1,12 @@
 # Koordinātas, ATT, G25, bojājuma pazīmes un analīzes matrica
 
-# Leņķis no koridora ass (0-360°, pulksteņrādītāja virzienā, 0° gar asi parauglaukuma
-# virzienā) un horizontālais attālums -> lokālās koordinātas.
-# x: gar asi no GNSS punkta; y: no ass, pozitīvs pa labi (90°), negatīvs pa kreisi (270°).
-# Stacija 2 = mērījums no punkta uz ass pie x = 10 m ar 0° tajā pašā virzienā.
+# Kompasa azimuts (lenkis) un koridora ass azimuts parauglaukuma virzienā (koridora_azimuts)
+# -> leņķis no ass (pulksteņrādītāja virzienā) -> lokālās koordinātas.
+# x: gar asi no GNSS punkta; y: no ass, pozitīvs pa labi, negatīvs pa kreisi.
+# Stacija 2 = mērījums no punkta uz ass pie x = 10 m.
 polars_uz_xy <- function(t) {
-  a <- t$lenkis * pi / 180
+  az0 <- if (is.null(t$koridora_azimuts)) 0 else t$koridora_azimuts
+  a <- ((t$lenkis - az0) %% 360) * pi / 180
   x0 <- ifelse(!is.na(t$stacija) & t$stacija == 2, PL_GARUMS, 0)
   data.frame(x = x0 + t$attalums_m * cos(a), y = t$attalums_m * sin(a))
 }

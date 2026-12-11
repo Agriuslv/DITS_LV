@@ -83,8 +83,8 @@ Gan Google Sheets tabula, gan `R/02_parbaude.R` pārbauda:
 - vai `pl_id` ir unikāls visos datos. Google Sheets tabulā laukā ievada `cirsmas_id` un `koridors`, bet `pl_nr` un `pl_id` veidojas automātiski (`pl_id` = cirsmas_id-koridors-pl_nr, piemēram 91-23-1-1), un lapās Koki, Bojajumi un Celmi `pl_nr` tiek atlasīts pēc `pl_id`;
 - vai koka, bojājuma un celma numuri parauglaukumā neatkārtojas;
 - sugu kodus un sarakstu vērtības (vieta, dziļums, cēlonis, jā/nē, vainaga klase);
-- skaitļu robežas: D, leņķis 0–359°, attālums, augstumi, brūces izmērs, LKS-92 koordinātas (X_koord 290000–780000, Y_koord 160000–450000);
-- vai koks pēc leņķa un attāluma atrodas parauglaukumā 10 × 20 m un celms 25 m joslā;
+- skaitļu robežas: D, azimuts 0–359°, koridora_azimuts, attālums, augstumi, brūces izmērs, LKS-92 koordinātas (X_koord 290000–780000, Y_koord 160000–450000);
+- vai koks pēc azimuta (mīnus koridora azimuts) un attāluma atrodas parauglaukumā 10 × 20 m un celms 25 m joslā;
 - vai bojājums ir piesaistīts kokam no lapas `Koki`, vai stumbra bojājumam norādīts augstums no–līdz un sakņu bojājumam attālums no stumbra;
 - vai parauglaukumā ir koki un celmi.
 
